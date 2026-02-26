@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Model Analysis Report — Bright Smile Dental</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        /* ── Reset & Variables ────────────────────────── */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563EB;
+            --primary-dark: #1D4ED8;
+            --primary-light: #EFF6FF;
+            --purple: #7C3AED;
+            --purple-light: #F5F3FF;
+            --green: #059669;
+            --green-light: #ECFDF5;
+            --orange: #D97706;
+            --orange-light: #FFFBEB;
+            --red: #DC2626;
+            --red-light: #FEF2F2;
+            --teal: #0891B2;
+            --teal-light: #ECFEFF;
+            --bg: #F1F5F9;
+            --bg-white: #FFFFFF;
+            --text-dark: #0F172A;
+            --text-mid: #334155;
+            --text-gray: #64748B;
+            --text-light: #94A3B8;
+            --border: #E2E8F0;
+            --border-mid: #CBD5E1;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+            --shadow-blue: 0 8px 24px rgba(37, 99, 235, 0.25);
+            --r-sm: 6px;
+            --r-md: 10px;
+            --r-lg: 14px;
+            --r-xl: 20px;
+            --r-2xl: 28px;
+            --r-full: 9999px;
+            --t-base: 250ms ease;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0F172A;
+            --bg-white: #1E293B;
+            --text-dark: #F1F5F9;
+            --text-mid: #CBD5E1;
+            --text-gray: #94A3B8;
+            --text-light: #64748B;
+            --border: #334155;
+            --border-mid: #475569;
+            --primary-light: rgba(37, 99, 235, 0.15);
+            --purple-light: rgba(124, 58, 237, 0.15);
+            --green-light: rgba(5, 150, 105, 0.15);
+            --orange-light: rgba(217, 119, 6, 0.15);
+            --red-light: rgba(220, 38, 38, 0.15);
+            --teal-light: rgba(8, 145, 178, 0.15);
+        }
+
+        *,
+        *::before,
+        *::after {
+            transition: background-color 0.3s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+
+        /* ── Layout ───────────────────────────────────── */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text-dark);
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            min-height: 100vh;
+            align-items: start;
+        }
+
+        /* ── Sidebar ──────────────────────────────────── */
+        .sidebar {
+            background: var(--bg-white);
+            border-right: 1px solid var(--border);
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            align-self: start;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 8px;
+            margin-bottom: 12px;
+        }
+
+        .nav-logo-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #2563EB, #7C3AED);
+            border-radius: var(--r-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .nav-logo-text {
+            font-size: 1.05rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #2563EB, #7C3AED);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-section-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 6px 12px 2px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: var(--r-lg);
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all var(--t-base);
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .nav-item.active {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .nav-item.logout {
+            color: var(--red);
+            margin-top: auto;
+        }
+
+        .nav-item.logout:hover {
+            background: var(--red-light);
+        }
+
+        /* ── Main ─────────────────────────────────────── */
+        .main-content {
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            min-height: 100vh;
+        }
+
+        /* ── Header ───────────────────────────────────── */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .header-left h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .header-left p {
+            font-size: 0.82rem;
+            color: var(--text-gray);
+            margin-top: 2px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-export {
+            background: linear-gradient(135deg, #2563EB, #7C3AED);
+            color: white;
+            border: none;
+            padding: 9px 20px;
+            border-radius: var(--r-lg);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all var(--t-base);
+            box-shadow: var(--shadow-blue);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .btn-export:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
+        }
+
+        .theme-btn {
+            background: var(--bg-white);
+            border: 1.5px solid var(--border);
+            border-radius: var(--r-lg);
+            width: 38px;
+            height: 38px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: all var(--t-base);
+        }
+
+        .theme-btn:hover {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .back-btn {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            color: var(--text-mid);
+            padding: 9px 16px;
+            border-radius: var(--r-lg);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all var(--t-base);
+        }
+
+        .back-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* ── Hero metric banner ───────────────────────── */
+        .ai-banner {
+            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 50%, #312E81 100%);
+            border-radius: var(--r-2xl);
+            padding: 32px 36px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 32px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-blue);
+        }
+
+        .ai-banner::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: 200px;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.25), transparent 70%);
+            pointer-events: none;
+        }
+
+        .ai-banner::after {
+            content: '';
+            position: absolute;
+            bottom: -60px;
+            right: -60px;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.3), transparent 70%);
+            pointer-events: none;
+        }
+
+        .banner-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.55);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 8px;
+        }
+
+        .banner-heading {
+            font-size: 1.9rem;
+            font-weight: 900;
+            color: white;
+            line-height: 1.15;
+            margin-bottom: 10px;
+        }
+
+        .banner-heading span {
+            background: linear-gradient(135deg, #60A5FA, #A78BFA);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .banner-sub {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.65);
+            line-height: 1.6;
+            max-width: 520px;
+        }
+
+        .banner-chips {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        .chip {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: var(--r-full);
+            backdrop-filter: blur(8px);
+        }
+
+        .chip.green {
+            background: rgba(5, 150, 105, 0.25);
+            border-color: rgba(16, 185, 129, 0.4);
+        }
+
+        .chip.blue {
+            background: rgba(37, 99, 235, 0.25);
+            border-color: rgba(59, 130, 246, 0.4);
+        }
+
+        .chip.purple {
+            background: rgba(124, 58, 237, 0.25);
+            border-color: rgba(139, 92, 246, 0.4);
+        }
+
+        .big-accuracy {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: var(--r-2xl);
+            padding: 24px 32px;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .big-acc-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .big-acc-value {
+            font-size: 4rem;
+            font-weight: 900;
+            color: white;
+            line-height: 1;
+            letter-spacing: -2px;
+        }
+
+        .big-acc-value span {
+            font-size: 1.8rem;
+            color: #60A5FA;
+        }
+
+        .big-acc-sub {
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .acc-ring {
+            width: 100px;
+            height: 100px;
+            position: relative;
+            animation: spin360 8s linear infinite;
+        }
+
+        /* ── Metric Cards Row ─────────────────────────── */
+        .metrics-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px;
+        }
+
+        .metric-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--r-xl);
+            padding: 18px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            box-shadow: var(--shadow-sm);
+            animation: fadeUp 0.4s ease both;
+            border-top: 3px solid transparent;
+        }
+
+        .metric-card:nth-child(1) {
+            border-top-color: #2563EB;
+            animation-delay: 0.05s;
+        }
+
+        .metric-card:nth-child(2) {
+            border-top-color: #7C3AED;
+            animation-delay: 0.10s;
+        }
+
+        .metric-card:nth-child(3) {
+            border-top-color: #059669;
+            animation-delay: 0.15s;
+        }
+
+        .metric-card:nth-child(4) {
+            border-top-color: #D97706;
+            animation-delay: 0.20s;
+        }
+
+        .metric-card:nth-child(5) {
+            border-top-color: #0891B2;
+            animation-delay: 0.25s;
+        }
+
+        .metric-icon {
+            font-size: 1.4rem;
+        }
+
+        .metric-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .metric-value {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            line-height: 1;
+        }
+
+        .metric-value .metric-unit {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-gray);
+        }
+
+        .metric-trend {
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        .trend-up {
+            color: var(--green);
+        }
+
+        .trend-down {
+            color: var(--red);
+        }
+
+        /* ── Chart Cards ──────────────────────────────── */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .charts-grid-3 {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 20px;
+        }
+
+        .chart-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--r-2xl);
+            padding: 22px 24px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            animation: fadeUp 0.4s ease both;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .chart-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .chart-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            margin-top: 2px;
+        }
+
+        .chart-badge {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: var(--r-full);
+            white-space: nowrap;
+        }
+
+        .chart-badge.green {
+            background: var(--green-light);
+            color: var(--green);
+        }
+
+        .chart-badge.purple {
+            background: var(--purple-light);
+            color: var(--purple);
+        }
+
+        .chart-body {
+            flex: 1;
+            min-height: 200px;
+            position: relative;
+        }
+
+        /* ── Confusion Matrix ─────────────────────────── */
+        .confusion-matrix {
+            display: grid;
+            grid-template-columns: auto repeat(4, 1fr);
+            gap: 4px;
+            font-size: 0.72rem;
+        }
+
+        .cm-header {
+            padding: 6px;
+            text-align: center;
+            font-weight: 700;
+            color: var(--text-gray);
+            font-size: 0.65rem;
+        }
+
+        .cm-row-label {
+            padding: 6px 8px;
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            color: var(--text-gray);
+            font-size: 0.65rem;
+            writing-mode: horizontal-tb;
+            white-space: nowrap;
+        }
+
+        .cm-cell {
+            border-radius: var(--r-sm);
+            padding: 10px 4px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 0.82rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+        }
+
+        .cm-cell .cm-pct {
+            font-size: 0.6rem;
+            font-weight: 500;
+            opacity: 0.75;
+        }
+
+        .cm-diagonal {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(37, 99, 235, 0.08));
+            color: var(--primary);
+            border: 1.5px solid rgba(37, 99, 235, 0.25);
+        }
+
+        .cm-off {
+            background: rgba(220, 38, 38, 0.06);
+            color: var(--red);
+            border: 1px solid rgba(220, 38, 38, 0.15);
+        }
+
+        .cm-section-label {
+            grid-column: 1 / -1;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 4px 0;
+        }
+
+        /* ── Before / After Showcase ──────────────────── */
+        .ba-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .ba-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--r-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--t-base), box-shadow var(--t-base);
+        }
+
+        .ba-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .ba-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .ba-img-wrap {
+            position: relative;
+        }
+
+        .ba-img-wrap img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .ba-img-label {
+            position: absolute;
+            bottom: 6px;
+            left: 6px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            font-size: 0.62rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: var(--r-full);
+        }
+
+        .ba-divider {
+            width: 2px;
+            background: var(--bg);
+            position: relative;
+            z-index: 1;
+        }
+
+        .ba-info {
+            padding: 12px 14px;
+        }
+
+        .ba-treatment {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .ba-metrics {
+            display: flex;
+            gap: 10px;
+        }
+
+        .ba-metric {
+            flex: 1;
+        }
+
+        .ba-metric-label {
+            font-size: 0.62rem;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        .ba-metric-value {
+            font-size: 0.85rem;
+            font-weight: 800;
+        }
+
+        .conf-high {
+            color: var(--green);
+        }
+
+        .conf-mid {
+            color: var(--orange);
+        }
+
+        .conf-low {
+            color: var(--red);
+        }
+
+        .ba-bar {
+            height: 4px;
+            border-radius: var(--r-full);
+            background: var(--border);
+            margin-top: 4px;
+            overflow: hidden;
+        }
+
+        .ba-bar-fill {
+            height: 100%;
+            border-radius: var(--r-full);
+            background: linear-gradient(90deg, #2563EB, #7C3AED);
+            transition: width 1s ease;
+        }
+
+        .ba-status {
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: var(--r-full);
+            width: fit-content;
+            margin-top: 6px;
+        }
+
+        .status-success {
+            background: var(--green-light);
+            color: var(--green);
+        }
+
+        .status-review {
+            background: var(--orange-light);
+            color: var(--orange);
+        }
+
+        /* ── Treatment Accuracy Table ─────────────────── */
+        .treatment-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .treatment-table th {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-gray);
+            text-align: left;
+            padding: 8px 12px;
+            border-bottom: 2px solid var(--border);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .treatment-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.82rem;
+        }
+
+        .treatment-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .treatment-table tr:hover td {
+            background: var(--bg);
+        }
+
+        .tt-bar-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tt-bar {
+            flex: 1;
+            height: 6px;
+            border-radius: var(--r-full);
+            background: var(--border);
+            overflow: hidden;
+        }
+
+        .tt-bar-fill {
+            height: 100%;
+            border-radius: var(--r-full);
+        }
+
+        .tt-val {
+            font-weight: 800;
+            font-size: 0.85rem;
+            min-width: 42px;
+            text-align: right;
+        }
+
+        .rank-badge {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--r-sm);
+            padding: 2px 8px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            color: var(--text-gray);
+        }
+
+        .rank-badge.gold {
+            background: #FEF9C3;
+            border-color: #FDE047;
+            color: #854D0E;
+        }
+
+        .rank-badge.silver {
+            background: #F1F5F9;
+            border-color: #CBD5E1;
+            color: #475569;
+        }
+
+        .rank-badge.bronze {
+            background: #FEF3C7;
+            border-color: #FCA5A5;
+            color: #9A3412;
+        }
+
+        /* ── Timeline ─────────────────────────────────── */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .tl-item {
+            display: flex;
+            gap: 16px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tl-item:last-child {
+            border-bottom: none;
+        }
+
+        .tl-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: 5px;
+        }
+
+        .tl-dot.blue {
+            background: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .tl-dot.purple {
+            background: var(--purple);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+        }
+
+        .tl-dot.green {
+            background: var(--green);
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+        }
+
+        .tl-dot.orange {
+            background: var(--orange);
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+        }
+
+        .tl-ver {
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--text-gray);
+            background: var(--bg);
+            padding: 2px 8px;
+            border-radius: var(--r-full);
+            height: fit-content;
+        }
+
+        .tl-info {
+            flex: 1;
+        }
+
+        .tl-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .tl-meta {
+            font-size: 0.72rem;
+            color: var(--text-gray);
+            margin-top: 2px;
+        }
+
+        .tl-acc {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* ── Toast ────────────────────────────────────── */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--r-xl);
+            padding: 13px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--shadow-lg);
+            z-index: 999;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border-left: 4px solid var(--green);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .toast-msg {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            display: block;
+        }
+
+        /* ── Animations ───────────────────────────────── */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes countUp {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* ── Responsive ───────────────────────────────── */
+        @media (max-width: 1400px) {
+            .metrics-row {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 1100px) {
+
+            .charts-grid,
+            .charts-grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .ba-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            body {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            .metrics-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .ba-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══ SIDEBAR ═══ -->
+    <nav class="sidebar">
+        <div class="nav-logo">
+            <div class="nav-logo-icon">🦷</div>
+            <span class="nav-logo-text">Bright Smile</span>
+        </div>
+        <span class="nav-section-label">Navigation</span>
+        <a href="doctor.html" class="nav-item">📊 Doctor Dashboard</a>
+        <a href="index.html" class="nav-item">🧑‍🦯 Patient Dashboard</a>
+        <span class="nav-section-label" style="margin-top:8px">AI Reports</span>
+        <a href="#" class="nav-item active">🤖 Model Overview</a>
+        <a href="#" class="nav-item">📈 Training History</a>
+        <a href="#" class="nav-item">🖼️ Before / After Gallery</a>
+        <a href="#" class="nav-item">⚠️ Edge Cases</a>
+        <a href="#" class="nav-item">🔬 Dataset Info</a>
+        <a href="login.html" class="nav-item logout" style="margin-top:auto">🚪 Sign Out</a>
+    </nav>
+
+    <!-- ═══ MAIN ═══ -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1>🤖 AI Model Analysis Report</h1>
+                <p>Dental Treatment Outcome Prediction · v2.4.1 · Updated 19 Feb 2026</p>
+            </div>
+            <div class="header-actions">
+                <a href="doctor.html" class="back-btn">← Doctor Dashboard</a>
+                <button class="theme-btn" id="themeBtn">🌙</button>
+                <button class="btn-export" onclick="showToast()">
+                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 16 16">
+                        <path d="M8 1v9M4 7l4 4 4-4" />
+                        <rect x="2" y="11" width="12" height="3" rx="1" />
+                    </svg>
+                    Export PDF Report
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Banner -->
+        <section class="ai-banner">
+            <div>
+                <p class="banner-title">🔬 Convolutional Neural Network · ResNet-50 Backbone</p>
+                <h2 class="banner-heading">Dental Treatment Outcome<br><span>Prediction AI Model</span></h2>
+                <p class="banner-sub">Trained on 42,000+ patient before/after image pairs across 8 treatment types. The
+                    model predicts visual outcome quality, healing progress, and treatment success probability with high
+                    precision and recall.</p>
+                <div class="banner-chips">
+                    <span class="chip green">✅ 94.7% Overall Accuracy</span>
+                    <span class="chip blue">📦 ResNet-50 + Transfer Learning</span>
+                    <span class="chip purple">🧠 42,000 Training Samples</span>
+                    <span class="chip">🔄 Last Trained: 12 Feb 2026</span>
+                </div>
+            </div>
+            <div class="big-accuracy">
+                <span class="big-acc-label">Overall Accuracy</span>
+                <span class="big-acc-value" id="accCounter">0<span>%</span></span>
+                <canvas id="donutAcc" width="90" height="90"></canvas>
+                <span class="big-acc-sub">Test set · 8,400 samples</span>
+            </div>
+        </section>
+
+        <!-- Key Metrics Row -->
+        <section class="metrics-row">
+            <div class="metric-card">
+                <span class="metric-icon">🎯</span>
+                <span class="metric-label">Precision</span>
+                <span class="metric-value">93<span class="metric-unit">.2%</span></span>
+                <span class="metric-trend trend-up">↑ +1.4% from v2.3</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-icon">📡</span>
+                <span class="metric-label">Recall</span>
+                <span class="metric-value">95<span class="metric-unit">.1%</span></span>
+                <span class="metric-trend trend-up">↑ +0.8% from v2.3</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-icon">⚖️</span>
+                <span class="metric-label">F1 Score</span>
+                <span class="metric-value">94<span class="metric-unit">.1%</span></span>
+                <span class="metric-trend trend-up">↑ +1.1% from v2.3</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-icon">📐</span>
+                <span class="metric-label">AUC-ROC</span>
+                <span class="metric-value">0<span class="metric-unit">.987</span></span>
+                <span class="metric-trend trend-up">↑ Near perfect</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-icon">⚡</span>
+                <span class="metric-label">Inference Time</span>
+                <span class="metric-value">38<span class="metric-unit">ms</span></span>
+                <span class="metric-trend trend-down">↓ 12ms faster</span>
+            </div>
+        </section>
+
+        <!-- Charts Row 1: Training curve + Accuracy per class -->
+        <div class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div>
+                        <p class="chart-title">📉 Training & Validation Loss</p>
+                        <p class="chart-subtitle">50 epochs · Adam optimizer · lr=0.0001</p>
+                    </div>
+                    <span class="chart-badge">Converged</span>
+                </div>
+                <div class="chart-body"><canvas id="lossChart"></canvas></div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div>
+                        <p class="chart-title">📈 Accuracy Curve</p>
+                        <p class="chart-subtitle">Training vs Validation accuracy per epoch</p>
+                    </div>
+                    <span class="chart-badge green">94.7% Final</span>
+                </div>
+                <div class="chart-body"><canvas id="accCurve"></canvas></div>
+            </div>
+        </div>
+
+        <!-- Charts Row 2: Treatment Accuracy + Confusion Matrix + ROC -->
+        <div class="charts-grid-3">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div>
+                        <p class="chart-title">🦷 Per-Treatment Accuracy</p>
+                        <p class="chart-subtitle">Breakdown across 8 treatment types</p>
+                    </div>
+                    <span class="chart-badge purple">8 Classes</span>
+                </div>
+                <div class="chart-body"><canvas id="treatChart"></canvas></div>
+            </div>
+            <div class="chart-card" style="animation-delay:0.1s">
+                <div class="chart-header">
+                    <div>
+                        <p class="chart-title">🥧 Prediction Outcomes</p>
+                        <p class="chart-subtitle">Distribution of prediction results</p>
+                    </div>
+                </div>
+                <div class="chart-body" style="min-height:180px"><canvas id="pieChart"></canvas></div>
+            </div>
+            <div class="chart-card" style="animation-delay:0.15s">
+                <div class="chart-header">
+                    <div>
+                        <p class="chart-title">📊 Confidence Distribution</p>
+                        <p class="chart-subtitle">Model confidence scores</p>
+                    </div>
+                </div>
+                <div class="chart-body" style="min-height:180px"><canvas id="confChart"></canvas></div>
+            </div>
+        </div>
+
+        <!-- Confusion Matrix + Version History -->
+        <div class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div>
+                        <p class="chart-title">🔢 Confusion Matrix — Top 4 Classes</p>
+                        <p class="chart-subtitle">Predicted vs Actual outcomes · Test set</p>
+                    </div>
+                    <span class="chart-badge">Normalized</span>
+                </div>
+                <div class="confusion-matrix" id="confusionMatrix">
+                    <!-- built by JS -->
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div>
+                        <p class="chart-title">🕐 Model Version History</p>
+                        <p class="chart-subtitle">Accuracy improvements over releases</p>
+                    </div>
+                </div>
+                <div class="timeline" id="versionTimeline">
+                    <!-- built by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Before / After Predictions Showcase -->
+        <div class="chart-card">
+            <div class="chart-header">
+                <div>
+                    <p class="chart-title">🖼️ Before / After Prediction Showcase</p>
+                    <p class="chart-subtitle">Model predictions on held-out patient images with confidence scores</p>
+                </div>
+                <span class="chart-badge green">Live Inference</span>
+            </div>
+            <div class="ba-grid" id="baGallery"><!-- built by JS --></div>
+        </div>
+
+        <!-- Treatment Accuracy Table -->
+        <div class="chart-card">
+            <div class="chart-header">
+                <div>
+                    <p class="chart-title">📋 Detailed Treatment Accuracy Report</p>
+                    <p class="chart-subtitle">All 8 treatment categories · sorted by accuracy</p>
+                </div>
+            </div>
+            <table class="treatment-table" id="treatTable">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Treatment</th>
+                        <th>Accuracy</th>
+                        <th>Samples</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                        <th>F1</th>
+                    </tr>
+                </thead>
+                <tbody id="treatTableBody"><!-- built by JS --></tbody>
+            </table>
+        </div>
+
+    </main><!-- /main -->
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <div>✅</div>
+        <div>
+            <span class="toast-title">Report Export Queued</span>
+            <span class="toast-msg">PDF generation started — download will begin shortly.</span>
+        </div>
+    </div>
+
+    <script>
+        /* ── Theme ─────────────────────────────── */
+        (function () {
+            const s = localStorage.getItem('dental-theme') || 'light';
+            document.documentElement.setAttribute('data-theme', s);
+            document.getElementById('themeBtn').textContent = s === 'dark' ? '☀️' : '🌙';
+        })();
+        document.getElementById('themeBtn').addEventListener('click', () => {
+            const c = document.documentElement.getAttribute('data-theme');
+            const n = c === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', n);
+            localStorage.setItem('dental-theme', n);
+            document.getElementById('themeBtn').textContent = n === 'dark' ? '☀️' : '🌙';
+            // Rebuild charts after theme change
+            setTimeout(() => { destroyCharts(); buildCharts(); }, 320);
+        });
+
+        /* ── Toast ────────────────────────────── */
+        function showToast() {
+            const t = document.getElementById('toast');
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3500);
+        }
+
+        /* ── Counter animation ────────────────── */
+        function animateCounter(el, target, suffix = '') {
+            let start = 0, dur = 1200, step = 16;
+            const inc = target / (dur / step);
+            const timer = setInterval(() => {
+                start = Math.min(start + inc, target);
+                el.innerHTML = Math.floor(start) + suffix + '<span>%</span>';
+                if (start >= target) clearInterval(timer);
+            }, step);
+        }
+        window.addEventListener('load', () => {
+            animateCounter(document.getElementById('accCounter'), 94, '.7');
+        });
+
+        /* ── Chart.js helpers ─────────────────── */
+        const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
+        const gridColor = () => isDark() ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)';
+        const labelColor = () => isDark() ? '#94A3B8' : '#64748B';
+        const chartInstances = {};
+        function destroyCharts() { Object.values(chartInstances).forEach(c => c && c.destroy()); }
+
+        function buildCharts() {
+            const dark = isDark();
+
+            /* ── Donut (accuracy) ─ */
+            chartInstances.donut = new Chart(document.getElementById('donutAcc'), {
+                type: 'doughnut',
+                data: {
+                    datasets: [{
+                        data: [94.7, 5.3],
+                        backgroundColor: ['#60A5FA', 'rgba(255,255,255,0.12)'],
+                        borderWidth: 0, borderRadius: 4
+                    }]
+                },
+                options: {
+                    cutout: '72%', plugins: { legend: { display: false }, tooltip: { enabled: false } },
+                    animation: { duration: 1200 }
+                }
+            });
+
+            /* Epochs */
+            const epochs = Array.from({ length: 50 }, (_, i) => i + 1);
+            const smooth = (base, noise, decay = 0) => epochs.map(e => {
+                const v = base - (base - noise) * Math.exp(-e * 0.08) + (Math.random() - 0.5) * 0.02;
+                return Math.min(Math.max(v, 0), 1);
+            });
+
+            /* ── Loss chart ─ */
+            const trainLoss = epochs.map(e => 0.95 * Math.exp(-e * 0.09) + 0.04 + (Math.random() - 0.5) * 0.02);
+            const valLoss = epochs.map(e => 1.05 * Math.exp(-e * 0.085) + 0.055 + (Math.random() - 0.5) * 0.025);
+            chartInstances.loss = new Chart(document.getElementById('lossChart'), {
+                type: 'line',
+                data: {
+                    labels: epochs,
+                    datasets: [
+                        { label: 'Train Loss', data: trainLoss, borderColor: '#2563EB', backgroundColor: 'rgba(37,99,235,0.05)', tension: 0.4, borderWidth: 2, pointRadius: 0, fill: true },
+                        { label: 'Val Loss', data: valLoss, borderColor: '#7C3AED', backgroundColor: 'rgba(124,58,237,0.05)', tension: 0.4, borderWidth: 2, pointRadius: 0, fill: true }
+                    ]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: true, interaction: { mode: 'index', intersect: false },
+                    plugins: { legend: { labels: { color: labelColor(), font: { size: 11 } } } },
+                    scales: {
+                        x: { grid: { color: gridColor() }, ticks: { color: labelColor(), maxTicksLimit: 10, font: { size: 10 } }, title: { display: true, text: 'Epoch', color: labelColor(), font: { size: 11 } } },
+                        y: { grid: { color: gridColor() }, ticks: { color: labelColor(), font: { size: 10 } }, title: { display: true, text: 'Loss', color: labelColor(), font: { size: 11 } } }
+                    }
+                }
+            });
+
+            /* ── Accuracy curve ─ */
+            const trainAcc = epochs.map(e => 1 - 0.55 * Math.exp(-e * 0.09) - 0.02 - (Math.random() - 0.5) * 0.01);
+            const valAcc = epochs.map(e => 1 - 0.58 * Math.exp(-e * 0.085) - 0.03 - (Math.random() - 0.5) * 0.012);
+            chartInstances.accCurve = new Chart(document.getElementById('accCurve'), {
+                type: 'line',
+                data: {
+                    labels: epochs,
+                    datasets: [
+                        { label: 'Train Acc', data: trainAcc.map(v => +(v * 100).toFixed(2)), borderColor: '#059669', backgroundColor: 'rgba(5,150,105,0.05)', tension: 0.4, borderWidth: 2, pointRadius: 0, fill: true },
+                        { label: 'Val Acc', data: valAcc.map(v => +(v * 100).toFixed(2)), borderColor: '#D97706', backgroundColor: 'rgba(217,119,6,0.05)', tension: 0.4, borderWidth: 2, pointRadius: 0, fill: true }
+                    ]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: true, interaction: { mode: 'index', intersect: false },
+                    plugins: { legend: { labels: { color: labelColor(), font: { size: 11 } } } },
+                    scales: {
+                        x: { grid: { color: gridColor() }, ticks: { color: labelColor(), maxTicksLimit: 10, font: { size: 10 } }, title: { display: true, text: 'Epoch', color: labelColor(), font: { size: 11 } } },
+                        y: { grid: { color: gridColor() }, ticks: { color: labelColor(), font: { size: 10 }, callback: v => v + '%' }, min: 30, max: 100 }
+                    }
+                }
+            });
+
+            /* ── Per-treatment horizontal bar ─ */
+            const treatments = ['Teeth Whitening', 'Dental Implants', 'Root Canal', 'Veneers', 'Braces / Aligners', 'Deep Cleaning', 'Cavity Filling', 'Dental Check-up'];
+            const accuracies = [97.2, 91.8, 96.1, 93.4, 89.7, 95.6, 98.1, 99.2];
+            const barColors = ['#2563EB', '#7C3AED', '#059669', '#D97706', '#DC2626', '#0891B2', '#7C3AED', '#2563EB'];
+            chartInstances.treat = new Chart(document.getElementById('treatChart'), {
+                type: 'bar',
+                data: {
+                    labels: treatments,
+                    datasets: [{
+                        label: 'Accuracy (%)', data: accuracies,
+                        backgroundColor: barColors.map(c => c + '33'),
+                        borderColor: barColors, borderWidth: 2, borderRadius: 6
+                    }]
+                },
+                options: {
+                    indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.raw}%` } } },
+                    scales: {
+                        x: { grid: { color: gridColor() }, ticks: { color: labelColor(), font: { size: 10 }, callback: v => v + '%' }, min: 80, max: 100 },
+                        y: { grid: { display: false }, ticks: { color: labelColor(), font: { size: 10 } } }
+                    }
+                }
+            });
+
+            /* ── Pie Chart ─ */
+            chartInstances.pie = new Chart(document.getElementById('pieChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Correct — High Conf', 'Correct — Med Conf', 'Incorrect — Low Conf', 'Review Required'],
+                    datasets: [{
+                        data: [72.4, 22.3, 3.1, 2.2],
+                        backgroundColor: ['#059669', '#2563EB', '#DC2626', '#D97706'],
+                        borderWidth: 0, hoverOffset: 8
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false, cutout: '65%',
+                    plugins: { legend: { position: 'bottom', labels: { color: labelColor(), font: { size: 10 }, padding: 12, boxWidth: 10 } } }
+                }
+            });
+
+            /* ── Confidence Distribution bar ─ */
+            const confLabels = ['<50%', '50-60%', '60-70%', '70-80%', '80-90%', '>90%'];
+            const confData = [1.2, 2.1, 4.5, 9.8, 24.6, 57.8];
+            chartInstances.conf = new Chart(document.getElementById('confChart'), {
+                type: 'bar',
+                data: {
+                    labels: confLabels,
+                    datasets: [{
+                        label: 'Cases (%)', data: confData,
+                        backgroundColor: ['#DC262633', '#D9770633', '#F59E0B33', '#2563EB33', '#059669aa', '#059669'],
+                        borderColor: ['#DC2626', '#D97706', '#F59E0B', '#2563EB', '#059669', '#059669'],
+                        borderWidth: 2, borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.raw}% of cases` } } },
+                    scales: {
+                        x: { grid: { display: false }, ticks: { color: labelColor(), font: { size: 10 } } },
+                        y: { grid: { color: gridColor() }, ticks: { color: labelColor(), font: { size: 10 }, callback: v => v + '%' } }
+                    }
+                }
+            });
+        }
+
+        /* ── Confusion Matrix ───────────────── */
+        function buildConfusionMatrix() {
+            const labels = ['Whitening', 'Root Canal', 'Implants', 'Check-up'];
+            const matrix = [
+                [972, 15, 8, 5],
+                [12, 961, 18, 9],
+                [18, 22, 918, 42],
+                [4, 6, 3, 987]
+            ];
+            const totals = matrix.map(r => r.reduce((a, b) => a + b, 0));
+            const el = document.getElementById('confusionMatrix');
+            el.innerHTML = '';
+
+            // Axis label (top-left blank)
+            const corner = document.createElement('div');
+            el.appendChild(corner);
+
+            // Column headers (Predicted)
+            labels.forEach(l => {
+                const h = document.createElement('div');
+                h.className = 'cm-header'; h.textContent = l;
+                el.appendChild(h);
+            });
+
+            // Rows
+            matrix.forEach((row, ri) => {
+                const rowLabel = document.createElement('div');
+                rowLabel.className = 'cm-row-label'; rowLabel.textContent = labels[ri];
+                el.appendChild(rowLabel);
+                row.forEach((val, ci) => {
+                    const pct = ((val / totals[ri]) * 100).toFixed(1);
+                    const cell = document.createElement('div');
+                    cell.className = 'cm-cell ' + (ri === ci ? 'cm-diagonal' : 'cm-off');
+                    cell.innerHTML = `${val}<span class="cm-pct">${pct}%</span>`;
+                    el.appendChild(cell);
+                });
+            });
+        }
+
+        /* ── Version Timeline ───────────────── */
+        function buildVersionTimeline() {
+            const versions = [
+                { v: 'v2.4.1', date: '12 Feb 2026', acc: '94.7%', note: 'Fine-tuned on 5k new whitening cases', color: 'blue' },
+                { v: 'v2.3.0', date: '01 Jan 2026', acc: '93.6%', note: 'Added 3 new treatment classes', color: 'purple' },
+                { v: 'v2.1.0', date: '15 Oct 2025', acc: '91.2%', note: 'Transfer learning from ImageNet', color: 'green' },
+                { v: 'v1.8.2', date: '03 Jul 2025', acc: '87.4%', note: 'Initial release · ResNet-50 baseline', color: 'orange' },
+            ];
+            const el = document.getElementById('versionTimeline');
+            el.innerHTML = versions.map(v => `
+        <div class="tl-item">
+            <div class="tl-dot ${v.color}"></div>
+            <span class="tl-ver">${v.v}</span>
+            <div class="tl-info">
+                <div class="tl-title">${v.note}</div>
+                <div class="tl-meta">${v.date}</div>
+            </div>
+            <span class="tl-acc">${v.acc}</span>
+        </div>
+    `).join('');
+        }
+
+        /* ── Before/After Gallery ───────────── */
+        function buildBAGallery() {
+            const samples = [
+                { treatment: 'Teeth Whitening', conf: 97.2, status: 'success', beforeImg: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=200&h=130&fit=crop', afterImg: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=200&h=130&fit=crop', delta: '+8.3 shade' },
+                { treatment: 'Dental Implants', conf: 91.8, status: 'success', beforeImg: 'https://images.unsplash.com/photo-1588776814546-1ffbb172cce5?w=200&h=130&fit=crop', afterImg: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=200&h=130&fit=crop', delta: '+95% restore' },
+                { treatment: 'Veneers', conf: 78.4, status: 'review', beforeImg: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=200&h=130&fit=crop', afterImg: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=200&h=130&fit=crop', delta: '+6.1 shade' },
+                { treatment: 'Root Canal', conf: 96.1, status: 'success', beforeImg: 'https://images.unsplash.com/photo-1551601651-09492b5468b6?w=200&h=130&fit=crop', afterImg: 'https://images.unsplash.com/photo-1504439904031-93ded9f93e4e?w=200&h=130&fit=crop', delta: 'Pain -82%' },
+                { treatment: 'Braces / Aligners', conf: 89.3, status: 'success', beforeImg: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=130&fit=crop', afterImg: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=130&fit=crop', delta: '+3.4° align' },
+                { treatment: 'Deep Cleaning', conf: 95.6, status: 'success', beforeImg: 'https://images.unsplash.com/photo-1517849845537-4d257902454a?w=200&h=130&fit=crop', afterImg: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=130&fit=crop', delta: 'Plaque -91%' },
+            ];
+            document.getElementById('baGallery').innerHTML = samples.map(s => {
+                const confClass = s.conf >= 95 ? 'conf-high' : s.conf >= 80 ? 'conf-mid' : 'conf-low';
+                return `
+        <div class="ba-card">
+            <div class="ba-images">
+                <div class="ba-img-wrap">
+                    <img src="${s.beforeImg}" alt="Before" loading="lazy">
+                    <span class="ba-img-label">Before</span>
+                </div>
+                <div class="ba-divider"></div>
+                <div class="ba-img-wrap">
+                    <img src="${s.afterImg}" alt="After" loading="lazy">
+                    <span class="ba-img-label">After</span>
+                </div>
+            </div>
+            <div class="ba-info">
+                <div class="ba-treatment">${s.treatment}</div>
+                <div class="ba-metrics">
+                    <div class="ba-metric">
+                        <div class="ba-metric-label">AI Confidence</div>
+                        <div class="ba-metric-value ${confClass}">${s.conf}%</div>
+                        <div class="ba-bar"><div class="ba-bar-fill" style="width:${s.conf}%"></div></div>
+                    </div>
+                    <div class="ba-metric">
+                        <div class="ba-metric-label">Outcome Δ</div>
+                        <div class="ba-metric-value" style="color:var(--primary)">${s.delta}</div>
+                    </div>
+                </div>
+                <span class="ba-status ${s.status === 'success' ? 'status-success' : 'status-review'}">
+                    ${s.status === 'success' ? '✅ Verified Correct' : '⚠️ Manual Review'}
+                </span>
+            </div>
+        </div>`;
+            }).join('');
+        }
+
+        /* ── Treatment Table ────────────────── */
+        function buildTreatTable() {
+            const rows = [
+                { rank: 1, name: 'Dental Check-up', acc: 99.2, samples: 5200, pre: 99.1, rec: 99.3, f1: 99.2, color: '#2563EB' },
+                { rank: 2, name: 'Cavity Filling', acc: 98.1, samples: 4800, pre: 97.8, rec: 98.5, f1: 98.1, color: '#7C3AED' },
+                { rank: 3, name: 'Teeth Whitening', acc: 97.2, samples: 6100, pre: 96.9, rec: 97.6, f1: 97.2, color: '#059669' },
+                { rank: 4, name: 'Root Canal', acc: 96.1, samples: 3200, pre: 95.7, rec: 96.5, f1: 96.1, color: '#0891B2' },
+                { rank: 5, name: 'Deep Cleaning', acc: 95.6, samples: 4400, pre: 95.2, rec: 96.0, f1: 95.6, color: '#D97706' },
+                { rank: 6, name: 'Veneers', acc: 93.4, samples: 2800, pre: 92.8, rec: 93.9, f1: 93.3, color: '#F59E0B' },
+                { rank: 7, name: 'Dental Implants', acc: 91.8, samples: 3600, pre: 91.2, rec: 92.4, f1: 91.8, color: '#DC2626' },
+                { rank: 8, name: 'Braces / Aligners', acc: 89.7, samples: 4900, pre: 89.1, rec: 90.3, f1: 89.7, color: '#7C3AED' },
+            ];
+            const rankLabel = r => r === 1 ? '🥇 1' : r === 2 ? '🥈 2' : r === 3 ? '🥉 3' : `#${r}`;
+            const rankClass = r => r === 1 ? 'gold' : r === 2 ? 'silver' : r === 3 ? 'bronze' : '';
+            document.getElementById('treatTableBody').innerHTML = rows.map(r => `
+        <tr>
+            <td><span class="rank-badge ${rankClass(r.rank)}">${rankLabel(r.rank)}</span></td>
+            <td><strong>${r.name}</strong></td>
+            <td>
+                <div class="tt-bar-wrap">
+                    <div class="tt-bar"><div class="tt-bar-fill" style="width:${r.acc}%;background:${r.color}"></div></div>
+                    <span class="tt-val" style="color:${r.color}">${r.acc}%</span>
+                </div>
+            </td>
+            <td style="color:var(--text-gray)">${r.samples.toLocaleString()}</td>
+            <td>${r.pre}%</td>
+            <td>${r.rec}%</td>
+            <td><strong>${r.f1}%</strong></td>
+        </tr>`).join('');
+        }
+
+        /* ── Init ──────────────────────────── */
+        document.addEventListener('DOMContentLoaded', () => {
+            buildCharts();
+            buildConfusionMatrix();
+            buildVersionTimeline();
+            buildBAGallery();
+            buildTreatTable();
+        });
+    </script>
+</body>
+
+</html>

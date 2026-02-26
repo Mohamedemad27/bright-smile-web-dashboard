@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications — Bright Smile Dental</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="doctor.css">
+    <!-- Lucide icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* ─────────────────────────────────────────
+           PAGE LAYOUT
+        ───────────────────────────────────────── */
+        .np-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        /* ─────────────────────────────────────────
+           HERO BANNER
+        ───────────────────────────────────────── */
+        .np-hero {
+            background: linear-gradient(135deg, #312E81 0%, #4338CA 55%, #6D28D9 100%);
+            border-radius: var(--r-2xl);
+            padding: 26px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: 0 10px 36px rgba(67, 56, 202, .32);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .np-hero::before {
+            content: '';
+            position: absolute;
+            top: -70px;
+            right: -70px;
+            width: 240px;
+            height: 240px;
+            background: rgba(255, 255, 255, .05);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .np-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: 160px;
+            width: 160px;
+            height: 160px;
+            background: rgba(255, 255, 255, .04);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .np-hero-left {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            z-index: 1;
+        }
+
+        .np-hero-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(255, 255, 255, .15);
+            border-radius: var(--r-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1.5px solid rgba(255, 255, 255, .22);
+        }
+
+        .np-hero-icon svg {
+            color: #fff;
+        }
+
+        .np-hero-text h1 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #fff;
+            margin: 0;
+        }
+
+        .np-hero-text p {
+            font-size: .83rem;
+            color: rgba(255, 255, 255, .72);
+            margin: 4px 0 0;
+        }
+
+        .np-hero-text p strong {
+            color: #fff;
+        }
+
+        .np-hero-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1;
+        }
+
+        .btn-hero-primary {
+            background: rgba(255, 255, 255, .18);
+            color: #fff;
+            border: 1.5px solid rgba(255, 255, 255, .3);
+            padding: 9px 20px;
+            border-radius: var(--r-lg);
+            font-size: .82rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            transition: all var(--t-base);
+            white-space: nowrap;
+        }
+
+        .btn-hero-primary:hover {
+            background: rgba(255, 255, 255, .28);
+        }
+
+        .btn-hero-back {
+            background: rgba(255, 255, 255, .1);
+            color: rgba(255, 255, 255, .85);
+            border: 1.5px solid rgba(255, 255, 255, .2);
+            padding: 9px 16px;
+            border-radius: var(--r-lg);
+            font-size: .82rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all var(--t-base);
+            white-space: nowrap;
+        }
+
+        .btn-hero-back:hover {
+            background: rgba(255, 255, 255, .18);
+        }
+
+        /* ─────────────────────────────────────────
+           FILTER TABS
+        ───────────────────────────────────────── */
+        .np-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .np-tab {
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: .8rem;
+            font-weight: 600;
+            border: 1.5px solid var(--border);
+            background: var(--bg-white);
+            color: var(--text-gray);
+            cursor: pointer;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            transition: all var(--t-fast);
+        }
+
+        .np-tab svg {
+            flex-shrink: 0;
+        }
+
+        .np-tab:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .np-tab.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .np-tab.active svg {
+            color: #fff;
+        }
+
+        .np-tab-count {
+            background: rgba(255, 255, 255, .22);
+            border-radius: 999px;
+            padding: 1px 7px;
+            font-size: .7rem;
+            font-weight: 700;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        .np-tab:not(.active) .np-tab-count {
+            background: var(--border-mid);
+            color: var(--text-gray);
+        }
+
+        /* ─────────────────────────────────────────
+           CARD SHELL
+        ───────────────────────────────────────── */
+        .np-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--r-2xl);
+            overflow: hidden;
+            animation: fadeUp .35s ease both;
+        }
+
+        .np-card-header {
+            padding: 16px 26px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .np-card-title {
+            font-size: .9rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .np-card-sub {
+            font-size: .74rem;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        .np-card-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-sm-ghost {
+            background: none;
+            border: 1.5px solid var(--border);
+            color: var(--text-gray);
+            padding: 6px 14px;
+            border-radius: var(--r-lg);
+            font-size: .77rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all var(--t-fast);
+        }
+
+        .btn-sm-ghost:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* ─────────────────────────────────────────
+           NOTIFICATION ROW
+        ───────────────────────────────────────── */
+        .np-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 18px 26px;
+            border-bottom: 1px solid var(--border);
+            transition: background var(--t-fast);
+            position: relative;
+        }
+
+        .np-row:last-child {
+            border-bottom: none;
+        }
+
+        .np-row:hover {
+            background: var(--bg);
+        }
+
+        .np-row.unread {
+            background: rgba(99, 102, 241, .06);
+        }
+
+        .np-row.unread:hover {
+            background: rgba(99, 102, 241, .10);
+        }
+
+        /* icon badge */
+        .np-icon-wrap {
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
+            border-radius: var(--r-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .np-icon-wrap svg {
+            flex-shrink: 0;
+        }
+
+        /* colour variants */
+        .ni-blue {
+            background: #EFF6FF;
+        }
+
+        .ni-blue svg {
+            color: #2563EB;
+        }
+
+        .ni-indigo {
+            background: #EEF2FF;
+        }
+
+        .ni-indigo svg {
+            color: #4338CA;
+        }
+
+        .ni-green {
+            background: #ECFDF5;
+        }
+
+        .ni-green svg {
+            color: #059669;
+        }
+
+        .ni-orange {
+            background: #FFF7ED;
+        }
+
+        .ni-orange svg {
+            color: #EA580C;
+        }
+
+        .ni-red {
+            background: #FEF2F2;
+        }
+
+        .ni-red svg {
+            color: #DC2626;
+        }
+
+        .ni-purple {
+            background: #F5F3FF;
+        }
+
+        .ni-purple svg {
+            color: #7C3AED;
+        }
+
+        .ni-teal {
+            background: #F0FDFA;
+        }
+
+        .ni-teal svg {
+            color: #0D9488;
+        }
+
+        [data-theme="dark"] .ni-blue {
+            background: rgba(37, 99, 235, .15);
+        }
+
+        [data-theme="dark"] .ni-indigo {
+            background: rgba(67, 56, 202, .15);
+        }
+
+        [data-theme="dark"] .ni-green {
+            background: rgba(5, 150, 105, .15);
+        }
+
+        [data-theme="dark"] .ni-orange {
+            background: rgba(234, 88, 12, .15);
+        }
+
+        [data-theme="dark"] .ni-red {
+            background: rgba(220, 38, 38, .15);
+        }
+
+        [data-theme="dark"] .ni-purple {
+            background: rgba(124, 58, 237, .15);
+        }
+
+        [data-theme="dark"] .ni-teal {
+            background: rgba(13, 148, 136, .15);
+        }
+
+        /* body */
+        .np-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .np-title {
+            font-size: .875rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 3px;
+        }
+
+        .np-desc {
+            font-size: .81rem;
+            color: var(--text-mid);
+            line-height: 1.55;
+            margin-bottom: 8px;
+        }
+
+        .np-desc strong {
+            color: var(--text-dark);
+        }
+
+        .np-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .np-time {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: .72rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .np-time svg {
+            flex-shrink: 0;
+        }
+
+        /* tag pill */
+        .np-tag {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: .68rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .np-tag svg {
+            flex-shrink: 0;
+        }
+
+        .tg-appointment {
+            background: #EFF6FF;
+            color: #1D4ED8;
+        }
+
+        .tg-ai {
+            background: #F5F3FF;
+            color: #6D28D9;
+        }
+
+        .tg-system {
+            background: #ECFDF5;
+            color: #065F46;
+        }
+
+        .tg-cancelled {
+            background: #FEF2F2;
+            color: #991B1B;
+        }
+
+        .tg-reminder {
+            background: #FFF7ED;
+            color: #92400E;
+        }
+
+        [data-theme="dark"] .tg-appointment {
+            background: rgba(29, 78, 216, .18);
+            color: #93C5FD;
+        }
+
+        [data-theme="dark"] .tg-ai {
+            background: rgba(109, 40, 217, .18);
+            color: #C4B5FD;
+        }
+
+        [data-theme="dark"] .tg-system {
+            background: rgba(6, 95, 70, .18);
+            color: #6EE7B7;
+        }
+
+        [data-theme="dark"] .tg-cancelled {
+            background: rgba(153, 27, 27, .18);
+            color: #FCA5A5;
+        }
+
+        [data-theme="dark"] .tg-reminder {
+            background: rgba(146, 64, 14, .18);
+            color: #FCD34D;
+        }
+
+        /* right controls */
+        .np-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .np-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #4F46E5;
+        }
+
+        .btn-dismiss {
+            background: none;
+            border: none;
+            font-size: .72rem;
+            font-weight: 600;
+            color: var(--text-light);
+            cursor: pointer;
+            font-family: inherit;
+            padding: 4px 8px;
+            border-radius: var(--r-sm);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all var(--t-fast);
+            white-space: nowrap;
+        }
+
+        .btn-dismiss:hover {
+            color: #DC2626;
+            background: #FEF2F2;
+        }
+
+        /* empty state */
+        .np-empty {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 72px 24px;
+            color: var(--text-light);
+        }
+
+        .np-empty-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .np-empty-icon svg {
+            color: var(--border-mid);
+        }
+
+        .np-empty-title {
+            font-size: .95rem;
+            font-weight: 700;
+            color: var(--text-gray);
+        }
+
+        .np-empty-sub {
+            font-size: .8rem;
+            color: var(--text-light);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* unread dark */
+        [data-theme="dark"] .np-row.unread {
+            background: rgba(99, 102, 241, .12);
+        }
+
+        [data-theme="dark"] .np-row.unread:hover {
+            background: rgba(99, 102, 241, .18);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══════════════════════ SIDEBAR ═══════════════════════ -->
+    <nav class="sidebar">
+        <div class="nav-logo">
+            <div class="nav-logo-icon">🦷</div>
+            <span class="nav-logo-text">Bright Smile</span>
+        </div>
+        <div class="doctor-profile-card">
+            <img src="https://i.pravatar.cc/80?img=12" alt="Doctor" class="doc-avatar" id="sidebarAvatar">
+            <div class="doc-info">
+                <span class="doc-name" id="sidebarName">Dr. Michael Doe</span>
+                <span class="doc-spec" id="sidebarSpec">Cosmetic Dentistry</span>
+            </div>
+            <span class="status-dot"></span>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="doctor.html" class="nav-item" data-section="overview"><span class="nav-icon">📊</span>
+                    Overview</a></li>
+            <li><a href="doctor.html#appointments" class="nav-item" data-section="appointments"><span
+                        class="nav-icon">📅</span> Appointments<span class="nav-badge">4</span></a></li>
+            <li><a href="doctor.html" class="nav-item" data-section="patients"><span class="nav-icon">👥</span> My
+                    Patients</a></li>
+            <li><a href="doctor.html" class="nav-item" data-section="schedule"><span class="nav-icon">🗓️</span>
+                    Schedule</a></li>
+            <li><a href="doctor.html" class="nav-item" data-section="notes"><span class="nav-icon">📝</span> Clinical
+                    Notes</a></li>
+            <li><a href="doctor.html" class="nav-item" data-section="earnings"><span class="nav-icon">💰</span>
+                    Earnings</a></li>
+            <li><a href="ai-report.html" class="nav-item" data-section="ai"><span class="nav-icon">🤖</span> AI
+                    Analysis</a></li>
+            <li><a href="settings.html" class="nav-item" data-section="settings"><span class="nav-icon">⚙️</span>
+                    Settings</a></li>
+        </ul>
+        <a href="login.html" class="nav-item logout"><span class="nav-icon">🚪</span> Sign Out</a>
+    </nav>
+
+    <!-- ═══════════════════════ MAIN ═══════════════════════ -->
+    <main class="main-content">
+        <div class="np-layout">
+
+            <!-- ── Hero ── -->
+            <div class="np-hero">
+                <div class="np-hero-left">
+                    <div class="np-hero-icon">
+                        <i data-lucide="bell" width="26" height="26" stroke-width="2"></i>
+                    </div>
+                    <div class="np-hero-text">
+                        <h1>Notifications</h1>
+                        <p id="heroSub">You have <strong id="unreadCount">3</strong> unread notifications</p>
+                    </div>
+                </div>
+                <div class="np-hero-right">
+                    <button class="btn-hero-back" onclick="history.back()">
+                        <i data-lucide="arrow-left" width="15" height="15"></i> Back
+                    </button>
+                    <button class="btn-hero-primary" id="markAllBtn">
+                        <i data-lucide="check-check" width="16" height="16"></i> Mark all as read
+                    </button>
+                </div>
+            </div>
+
+            <!-- ── Filter tabs ── -->
+            <div class="np-tabs" id="filterTabs">
+                <button class="np-tab active" data-filter="all">
+                    <i data-lucide="layout-list" width="14" height="14"></i> All
+                    <span class="np-tab-count" id="cntAll">8</span>
+                </button>
+                <button class="np-tab" data-filter="unread">
+                    <i data-lucide="circle-dot" width="14" height="14"></i> Unread
+                    <span class="np-tab-count" id="cntUnread">3</span>
+                </button>
+                <button class="np-tab" data-filter="appointment">
+                    <i data-lucide="calendar-check" width="14" height="14"></i> Appointments
+                </button>
+                <button class="np-tab" data-filter="ai">
+                    <i data-lucide="sparkles" width="14" height="14"></i> AI Reports
+                </button>
+                <button class="np-tab" data-filter="system">
+                    <i data-lucide="settings-2" width="14" height="14"></i> System
+                </button>
+                <button class="np-tab" data-filter="cancelled">
+                    <i data-lucide="x-circle" width="14" height="14"></i> Cancelled
+                </button>
+            </div>
+
+            <!-- ── Notification card ── -->
+            <div class="np-card">
+                <div class="np-card-header">
+                    <div>
+                        <div class="np-card-title">Recent Activity</div>
+                        <div class="np-card-sub" id="cardSub">Showing all notifications</div>
+                    </div>
+                    <div class="np-card-actions">
+                        <button class="btn-sm-ghost" id="clearReadBtn">
+                            <i data-lucide="trash-2" width="13" height="13"></i> Clear read
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Rows -->
+                <div id="notifRows">
+
+                    <!-- 1 – New Appointment -->
+                    <div class="np-row unread" data-category="appointment">
+                        <div class="np-icon-wrap ni-blue">
+                            <i data-lucide="calendar-plus" width="22" height="22" stroke-width="1.8"></i>
+                        </div>
+                        <div class="np-body">
+                            <div class="np-title">New Appointment Booked</div>
+                            <div class="np-desc">
+                                <strong>Sarah Johnson</strong> booked a <strong>Teeth Whitening</strong> session for
+                                today at 12:30 PM.
+                            </div>
+                            <div class="np-meta">
+                                <span class="np-time"><i data-lucide="clock" width="11" height="11"></i>2 minutes
+                                    ago</span>
+                                <span class="np-tag tg-appointment"><i data-lucide="calendar" width="10"
+                                        height="10"></i>Appointment</span>
+                            </div>
+                        </div>
+                        <div class="np-controls">
+                            <span class="np-dot"></span>
+                            <button class="btn-dismiss" onclick="dismiss(this)">
+                                <i data-lucide="x" width="11" height="11"></i> Dismiss
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2 – Reminder -->
+                    <div class="np-row unread" data-category="appointment">
+                        <div class="np-icon-wrap ni-orange">
+                            <i data-lucide="alarm-clock" width="22" height="22" stroke-width="1.8"></i>
+                        </div>
+                        <div class="np-body">
+                            <div class="np-title">Appointment Reminder</div>
+                            <div class="np-desc">
+                                <strong>Chris Anderson</strong>'s appointment starts in <strong>30 minutes</strong>.
+                                Room 3 is ready.
+                            </div>
+                            <div class="np-meta">
+                                <span class="np-time"><i data-lucide="clock" width="11" height="11"></i>28 minutes
+                                    ago</span>
+                                <span class="np-tag tg-reminder"><i data-lucide="bell" width="10"
+                                        height="10"></i>Reminder</span>
+                            </div>
+                        </div>
+                        <div class="np-controls">
+                            <span class="np-dot"></span>
+                            <button class="btn-dismiss" onclick="dismiss(this)">
+                                <i data-lucide="x" width="11" height="11"></i> Dismiss
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3 – Completed -->
+                    <div class="np-row unread" data-category="appointment">
+                        <div class="np-icon-wrap ni-green">
+                            <i data-lucide="circle-check-big" width="22" height="22" stroke-width="1.8"></i>
+                        </div>
+                        <div class="np-body">
+                            <div class="np-title">Appointment Completed</div>
+                            <div class="np-desc">
+                                <strong>James Miller</strong>'s routine check-up has been marked as
+                                <strong>completed</strong>. Clinical notes saved.
+                            </div>
+                            <div class="np-meta">
+                                <span class="np-time"><i data-lucide="clock" width="11" height="11"></i>1 hour
+                                    ago</span>
+                                <span class="np-tag tg-appointment"><i data-lucide="calendar" width="10"
+                                        height="10"></i>Appointment</span>
+                            </div>
+                        </div>
+                        <div class="np-controls">
+                            <span class="np-dot"></span>
+                            <button class="btn-dismiss" onclick="dismiss(this)">
+                                <i data-lucide="x" width="11" height="11"></i> Dismiss
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 4 – AI Report -->
+                    <div class="np-row" data-category="ai">
+                        <div class="np-icon-wrap ni-purple">
+                            <i data-lucide="scan-face" width="22" height="22" stroke-width="1.8"></i>
+                        </div>
+                        <div class="np-body">
+                            <div class="np-title">AI Smile Report Ready</div>
+                            <div class="np-desc">
+                                Analysis for <strong>Emily Carter</strong> is complete. Confidence score:
+                                <strong>94%</strong>. 3 recommendations generated.
+                            </div>
+                            <div class="np-meta">
+                                <span class="np-time"><i data-lucide="clock" width="11" height="11"></i>3 hours
+                                    ago</span>
+                                <span class="np-tag tg-ai"><i data-lucide="sparkles" width="10" height="10"></i>AI
+                                    Report</span>
+                            </div>
+                        </div>
+                        <div class="np-controls">
+                            <button class="btn-dismiss" onclick="dismiss(this)">
+                                <i data-lucide="x" width="11" height="11"></i> Dismiss
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 5 – Cancelled -->
+                    <div class="np-row" data-category="cancelled">
+                        <div class="np-icon-wrap ni-red">
+                            <i data-lucide="calendar-x2" width="22" height="22" stroke-width="1.8"></i>
+                        </div>
+                        <div class="np-body">
+                            <div class="np-title">Appointment Cancelled</div>
+                            <div class="np-desc">
+                                <strong>Tom Harris</strong> cancelled his <strong>Emergency Check-up</strong> scheduled
+                                today at 4:00 PM.
+                            </div>
+                            <div class="np-meta">
+                                <span class="np-time"><i data-lucide="clock" width="11" height="11"></i>5 hours
+                                    ago</span>
+                                <span class="np-tag tg-cancelled"><i data-lucide="x-circle" width="10"
+                                        height="10"></i>Cancelled</span>
+                            </div>
+                        </div>
+                        <div class="np-controls">
+                            <button class="btn-dismiss" onclick="dismiss(this)">
+                                <i data-lucide="x" width="11" height="11"></i> Dismiss
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 6 – AI Batch -->
+                    <div class="np-row" data-category="ai">
+                        <div class="np-icon-wrap ni-purple">
+                            <i data-lucide="brain-circuit" width="22" height="22" stroke-width="1.8"></i>
+                        </div>
+                        <div class="np-body">
+                            <div class="np-title">AI Batch Analysis Complete</div>
+                            <div class="np-desc">
+                                Weekly AI analysis for <strong>12 patients</strong> has finished. View the consolidated
+                                report in AI Analysis.
+                            </div>
+                            <div class="np-meta">
+                                <span class="np-time"><i data-lucide="clock" width="11" height="11"></i>Yesterday, 9:00
+                                    AM</span>
+                                <span class="np-tag tg-ai"><i data-lucide="sparkles" width="10" height="10"></i>AI
+                                    Report</span>
+                            </div>
+                        </div>
+                        <div class="np-controls">
+                            <button class="btn-dismiss" onclick="dismiss(this)">
+                                <i data-lucide="x" width="11" height="11"></i> Dismiss
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 7 – Security -->
+                    <div class="np-row" data-category="system">
+                        <div class="np-icon-wrap ni-teal">
+                            <i data-lucide="shield-check" width="22" height="22" stroke-width="1.8"></i>
+                        </div>
+                        <div class="np-body">
+                            <div class="np-title">New Login Detected</div>
+                            <div class="np-desc">
+                                Sign-in from <strong>Chrome / Windows 11</strong> at 8:14 AM. If this wasn't you, update
+                                your password immediately.
+                            </div>
+                            <div class="np-meta">
+                                <span class="np-time"><i data-lucide="clock" width="11" height="11"></i>Yesterday, 8:14
+                                    AM</span>
+                                <span class="np-tag tg-system"><i data-lucide="shield" width="10"
+                                        height="10"></i>Security</span>
+                            </div>
+                        </div>
+                        <div class="np-controls">
+                            <button class="btn-dismiss" onclick="dismiss(this)">
+                                <i data-lucide="x" width="11" height="11"></i> Dismiss
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 8 – Weekly Summary -->
+                    <div class="np-row" data-category="system">
+                        <div class="np-icon-wrap ni-indigo">
+                            <i data-lucide="bar-chart-2" width="22" height="22" stroke-width="1.8"></i>
+                        </div>
+                        <div class="np-body">
+                            <div class="np-title">Weekly Summary Ready</div>
+                            <div class="np-desc">
+                                This week: <strong>24 appointments</strong>, <strong>$4,800</strong> earned,
+                                <strong>98%</strong> patient satisfaction rate.
+                            </div>
+                            <div class="np-meta">
+                                <span class="np-time"><i data-lucide="clock" width="11" height="11"></i>Monday, 9:00
+                                    AM</span>
+                                <span class="np-tag tg-system"><i data-lucide="settings-2" width="10"
+                                        height="10"></i>System</span>
+                            </div>
+                        </div>
+                        <div class="np-controls">
+                            <button class="btn-dismiss" onclick="dismiss(this)">
+                                <i data-lucide="x" width="11" height="11"></i> Dismiss
+                            </button>
+                        </div>
+                    </div>
+
+                </div><!-- /notifRows -->
+
+                <!-- Empty state -->
+                <div class="np-empty" id="emptyState">
+                    <div class="np-empty-icon"><i data-lucide="inbox" width="28" height="28" stroke-width="1.5"></i>
+                    </div>
+                    <div class="np-empty-title">All caught up!</div>
+                    <div class="np-empty-sub">No notifications in this category.</div>
+                </div>
+
+            </div><!-- /np-card -->
+
+        </div><!-- /np-layout -->
+    </main>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-icon">✅</div>
+        <div class="toast-content">
+            <span class="toast-title" id="toastTitle">Done</span>
+            <span class="toast-message" id="toastMsg"></span>
+        </div>
+        <button class="toast-close" onclick="this.parentElement.classList.remove('show')">✕</button>
+    </div>
+
+    <script>
+        /* ── Init Lucide ── */
+        lucide.createIcons();
+
+        /* ── Theme ── */
+        (function () {
+            const t = localStorage.getItem('dental-theme') || 'light';
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+
+        /* ── Sidebar profile ── */
+        (function () {
+            const raw = localStorage.getItem('dental-profile');
+            if (!raw) return;
+            const p = JSON.parse(raw);
+            const n = document.getElementById('sidebarName');
+            const s = document.getElementById('sidebarSpec');
+            const a = document.getElementById('sidebarAvatar');
+            if (n) n.textContent = 'Dr. ' + p.firstName + ' ' + p.lastName;
+            if (s) s.textContent = p.specialization || '';
+            if (a && p.avatar) a.src = p.avatar;
+        })();
+
+        /* ── Counts ── */
+        function rows() { return [...document.querySelectorAll('#notifRows .np-row')]; }
+        function unreadRows() { return rows().filter(r => r.classList.contains('unread')); }
+
+        function updateCounts() {
+            const total = rows().length;
+            const unread = unreadRows().length;
+            document.getElementById('cntAll').textContent = total;
+            document.getElementById('cntUnread').textContent = unread;
+            document.getElementById('unreadCount').textContent = unread;
+            document.getElementById('heroSub').innerHTML =
+                unread > 0
+                    ? `You have <strong>${unread}</strong> unread notification${unread !== 1 ? 's' : ''}`
+                    : `You're all caught up — no unread notifications 🎉`;
+        }
+
+        /* ── Filter ── */
+        function applyFilter(filter) {
+            let visible = 0;
+            rows().forEach(row => {
+                let show = false;
+                if (filter === 'all') show = true;
+                else if (filter === 'unread') show = row.classList.contains('unread');
+                else show = row.dataset.category === filter;
+                row.style.display = show ? '' : 'none';
+                if (show) visible++;
+            });
+            document.getElementById('emptyState').style.display = visible === 0 ? 'flex' : 'none';
+            const labels = {
+                all: 'all notifications', unread: 'unread notifications',
+                appointment: 'appointments', ai: 'AI reports', system: 'system alerts', cancelled: 'cancellations'
+            };
+            document.getElementById('cardSub').textContent =
+                'Showing ' + (labels[filter] || filter);
+        }
+
+        document.getElementById('filterTabs').addEventListener('click', e => {
+            const tab = e.target.closest('.np-tab');
+            if (!tab) return;
+            document.querySelectorAll('.np-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            applyFilter(tab.dataset.filter);
+            lucide.createIcons();
+        });
+
+        /* ── Mark all read ── */
+        document.getElementById('markAllBtn').addEventListener('click', () => {
+            unreadRows().forEach(row => {
+                row.classList.remove('unread');
+                const dot = row.querySelector('.np-dot');
+                if (dot) dot.remove();
+            });
+            updateCounts();
+            showToast('All read', 'All notifications marked as read.');
+        });
+
+        /* ── Clear read ── */
+        document.getElementById('clearReadBtn').addEventListener('click', () => {
+            rows().filter(r => !r.classList.contains('unread'))
+                .forEach(r => r.remove());
+            updateCounts();
+            const active = document.querySelector('.np-tab.active');
+            if (active) applyFilter(active.dataset.filter);
+            showToast('Cleared', 'Read notifications have been removed.');
+        });
+
+        /* ── Dismiss ── */
+        function dismiss(btn) {
+            const row = btn.closest('.np-row');
+            row.style.transition = 'opacity .22s, max-height .28s ease, padding .28s';
+            row.style.overflow = 'hidden';
+            row.style.maxHeight = row.offsetHeight + 'px';
+            row.style.opacity = '1';
+            requestAnimationFrame(() => {
+                row.style.opacity = '0';
+                row.style.maxHeight = '0';
+                row.style.paddingTop = '0';
+                row.style.paddingBottom = '0';
+            });
+            setTimeout(() => {
+                row.remove();
+                updateCounts();
+                const active = document.querySelector('.np-tab.active');
+                if (active) applyFilter(active.dataset.filter);
+            }, 300);
+        }
+
+        /* ── Toast ── */
+        function showToast(title, msg) {
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMsg').textContent = msg;
+            const t = document.getElementById('toast');
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        /* ── Init ── */
+        updateCounts();
+    </script>
+</body>
+
+</html>

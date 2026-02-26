@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard — Bright Smile Dental</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="doctor.css">
+</head>
+
+<body>
+
+    <!-- ═══════════════ SIDEBAR ═══════════════ -->
+    <nav class="sidebar">
+        <div class="nav-logo">
+            <div class="nav-logo-icon">🦷</div>
+            <span class="nav-logo-text">Bright Smile</span>
+        </div>
+
+        <div class="doctor-profile-card">
+            <img src="https://i.pravatar.cc/80?img=12" alt="Doctor" class="doc-avatar" id="sidebarAvatar">
+            <div class="doc-info">
+                <span class="doc-name" id="sidebarName">Dr. Michael Doe</span>
+                <span class="doc-spec" id="sidebarSpec">Cosmetic Dentistry</span>
+            </div>
+            <span class="status-dot"></span>
+        </div>
+
+        <ul class="nav-menu">
+            <li><a href="#" class="nav-item active" data-section="overview">
+                    <span class="nav-icon">📊</span> Overview
+                </a></li>
+            <li><a href="#" class="nav-item" data-section="appointments">
+                    <span class="nav-icon">📅</span> Appointments
+                    <span class="nav-badge" id="pendingBadge">4</span>
+                </a></li>
+            <li><a href="#" class="nav-item" data-section="patients">
+                    <span class="nav-icon">👥</span> My Patients
+                </a></li>
+            <li><a href="#" class="nav-item" data-section="schedule">
+                    <span class="nav-icon">🗓️</span> Schedule
+                </a></li>
+            <li><a href="#" class="nav-item" data-section="notes">
+                    <span class="nav-icon">📝</span> Clinical Notes
+                </a></li>
+            <li><a href="#" class="nav-item" data-section="earnings">
+                    <span class="nav-icon">💰</span> Earnings
+                </a></li>
+            <li><a href="ai-report.html" class="nav-item" data-section="ai">
+                    <span class="nav-icon">🤖</span> AI Analysis
+                </a></li>
+            <li><a href="settings.html" class="nav-item" data-section="settings">
+                    <span class="nav-icon">⚙️</span> Settings
+                </a></li>
+        </ul>
+
+        <a href="login.html" class="nav-item logout">
+            <span class="nav-icon">🚪</span> Sign Out
+        </a>
+    </nav>
+
+    <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1 class="page-title">Doctor Dashboard</h1>
+                <p class="page-subtitle">Thursday, 19 February 2026 · <span class="live-time" id="liveTime"></span></p>
+            </div>
+            <div class="header-actions">
+                <div class="search-box">
+                    <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+                        <circle cx="8" cy="8" r="6" stroke="#9CA3AF" stroke-width="1.5" />
+                        <path d="M12.5 12.5L16 16" stroke="#9CA3AF" stroke-width="1.5" />
+                    </svg>
+                    <input type="text" placeholder="Search patients...">
+                </div>
+                <div class="notif-wrapper" id="notifWrapper">
+                    <button class="icon-btn" id="notifBtn" title="Notifications">
+                        <svg width="20" height="20" fill="none" viewBox="0 0 20 20">
+                            <path d="M10 2C8 2 6 4 6 6V10L4 14H16L14 10V6C14 4 12 2 10 2Z" stroke="currentColor"
+                                stroke-width="1.5" />
+                            <circle cx="10" cy="16" r="1.5" fill="currentColor" />
+                        </svg>
+                        <span class="notif-badge" id="notifBadge">3</span>
+                    </button>
+
+                    <!-- Notification Panel -->
+                    <div class="notif-panel" id="notifPanel">
+                        <div class="notif-panel-header">
+                            <span class="notif-panel-title">🔔 Notifications</span>
+                            <button class="notif-mark-all" id="markAllRead">Mark all read</button>
+                        </div>
+                        <div class="notif-list" id="notifList">
+                            <div class="notif-item notif-unread" data-id="1">
+                                <div class="notif-item-icon notif-icon-blue">📅</div>
+                                <div class="notif-item-body">
+                                    <p class="notif-item-text"><strong>New Appointment</strong> — Sarah Johnson booked
+                                        Teeth Whitening at 12:30 PM</p>
+                                    <span class="notif-item-time">2 min ago</span>
+                                </div>
+                                <span class="notif-dot"></span>
+                            </div>
+                            <div class="notif-item notif-unread" data-id="2">
+                                <div class="notif-item-icon notif-icon-orange">⏰</div>
+                                <div class="notif-item-body">
+                                    <p class="notif-item-text"><strong>Reminder</strong> — Chris Anderson's appointment
+                                        starts in 30 minutes</p>
+                                    <span class="notif-item-time">28 min ago</span>
+                                </div>
+                                <span class="notif-dot"></span>
+                            </div>
+                            <div class="notif-item notif-unread" data-id="3">
+                                <div class="notif-item-icon notif-icon-green">✅</div>
+                                <div class="notif-item-body">
+                                    <p class="notif-item-text"><strong>Completed</strong> — James Miller's check-up
+                                        marked as done</p>
+                                    <span class="notif-item-time">1 hr ago</span>
+                                </div>
+                                <span class="notif-dot"></span>
+                            </div>
+                            <div class="notif-item" data-id="4">
+                                <div class="notif-item-icon notif-icon-purple">🤖</div>
+                                <div class="notif-item-body">
+                                    <p class="notif-item-text"><strong>AI Report Ready</strong> — Smile analysis for
+                                        Emily Carter is complete</p>
+                                    <span class="notif-item-time">3 hr ago</span>
+                                </div>
+                            </div>
+                            <div class="notif-item" data-id="5">
+                                <div class="notif-item-icon notif-icon-red">✕</div>
+                                <div class="notif-item-body">
+                                    <p class="notif-item-text"><strong>Cancelled</strong> — Tom Harris cancelled his
+                                        Emergency Check-up</p>
+                                    <span class="notif-item-time">5 hr ago</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="notif-panel-footer">
+                            <a href="notifications.html" class="notif-view-all">View all notifications →</a>
+                        </div>
+                    </div>
+                </div>
+                <button class="theme-toggle-btn" id="themeToggle" title="Toggle dark mode">
+                    <span class="theme-icon theme-icon--moon">🌙</span>
+                    <span class="theme-icon theme-icon--sun">☀️</span>
+                </button>
+                <div class="user-profile">
+                    <img src="https://i.pravatar.cc/80?img=12" alt="Doctor" class="user-avatar-img" id="headerAvatar">
+                    <div class="user-info">
+                        <span class="user-name" id="headerName">Dr. Michael Doe</span>
+                        <span class="user-role" id="headerRole">Dentist</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Quick Stats Row -->
+        <section class="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon stat-icon--blue">👥</div>
+                <div class="stat-info">
+                    <span class="stat-value" id="statPatients">12</span>
+                    <span class="stat-label">Patients Today</span>
+                    <span class="stat-trend stat-up">↑ 3 vs yesterday</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stat-icon--orange">⏳</div>
+                <div class="stat-info">
+                    <span class="stat-value" id="statPending">4</span>
+                    <span class="stat-label">Pending</span>
+                    <span class="stat-trend stat-neutral">· Upcoming</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stat-icon--green">✅</div>
+                <div class="stat-info">
+                    <span class="stat-value" id="statDone">8</span>
+                    <span class="stat-label">Completed</span>
+                    <span class="stat-trend stat-up">↑ On schedule</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stat-icon--purple">💰</div>
+                <div class="stat-info">
+                    <span class="stat-value" id="statRevenue">$2,840</span>
+                    <span class="stat-label">Today's Revenue</span>
+                    <span class="stat-trend stat-up">↑ 18% vs avg</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Doctor Hero Banner -->
+        <section class="doctor-banner">
+            <div class="doctor-banner-left">
+                <div class="doc-banner-badge">🟢 Available Now</div>
+                <h2 class="doc-banner-title">Good morning,<br><span>Dr. Michael!</span></h2>
+                <p class="doc-banner-sub">You have <strong>4 patients</strong> waiting today. Next appointment in
+                    <strong id="nextIn">18 mins</strong>.
+                </p>
+                <div class="doc-banner-actions">
+                    <button class="btn-primary" id="startSessionBtn">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 16 16">
+                            <circle cx="8" cy="8" r="6" />
+                            <path d="M8 5v3l2 2" />
+                        </svg>
+                        Start Session
+                    </button>
+                    <button class="btn-secondary" id="blockTimeBtn">Block Time</button>
+                </div>
+                <!-- Today's mini stats -->
+                <div class="banner-stats">
+                    <div class="bs-item"><span class="bs-val">09:15</span><span class="bs-lbl">First Appt</span></div>
+                    <div class="bs-divider"></div>
+                    <div class="bs-item"><span class="bs-val">17:30</span><span class="bs-lbl">Last Appt</span></div>
+                    <div class="bs-divider"></div>
+                    <div class="bs-item"><span class="bs-val">45 min</span><span class="bs-lbl">Avg Duration</span>
+                    </div>
+                </div>
+            </div>
+            <div class="doctor-banner-right">
+                <div class="queue-card">
+                    <div class="queue-card-header">
+                        <span class="queue-title">⏰ Patient Queue</span>
+                        <span class="queue-count" id="queueCount">4 waiting</span>
+                    </div>
+                    <div class="queue-list" id="queueList">
+                        <!-- rendered by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Grid: Appointments + Side Panel -->
+        <div class="content-grid">
+
+            <!-- Today's Appointments -->
+            <section class="appointments-section">
+                <div class="section-header">
+                    <div>
+                        <h3 class="section-title">Today's Appointments</h3>
+                        <p class="section-subtitle">Full schedule for 19 Feb 2026</p>
+                    </div>
+                    <div class="section-actions">
+                        <select class="filter-select" id="apptFilter">
+                            <option value="all">All Status</option>
+                            <option value="upcoming">Upcoming</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                        <button class="btn-add" id="addApptBtn">+ New Appointment</button>
+                    </div>
+                </div>
+
+                <div class="appointments-list" id="appointmentsList">
+                    <!-- rendered by JS -->
+                </div>
+            </section>
+
+            <!-- Side Panel -->
+            <aside class="side-panel">
+
+                <!-- ── Voice Assistant Card ── -->
+                <div class="va-card" id="vaCard">
+                    <!-- top row -->
+                    <div class="va-header">
+                        <span class="va-title">Suite Voice Assistant</span>
+                        <button class="va-link-btn" title="Open full assistant"
+                            onclick="document.getElementById('vaCard').classList.toggle('va-expanded')">
+                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"
+                                viewBox="0 0 16 16">
+                                <path d="M3 13L13 3M13 3H7M13 3V9" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- chat bubble -->
+                    <div class="va-bubble" id="vaBubble">
+                        <p id="vaBubbleText">Hi Dr. Michael, how can I assist you today?</p>
+                    </div>
+
+                    <!-- crystal decoration -->
+                    <div class="va-crystal" aria-hidden="true">
+                        <div class="crystal-petal p1"></div>
+                        <div class="crystal-petal p2"></div>
+                        <div class="crystal-petal p3"></div>
+                        <div class="crystal-petal p4"></div>
+                        <div class="crystal-center"></div>
+                    </div>
+
+                    <!-- action bar -->
+                    <div class="va-actions">
+                        <button class="va-action-btn" title="Keyboard" id="vaKeyboardBtn">
+                            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"
+                                viewBox="0 0 24 24">
+                                <rect x="2" y="6" width="20" height="12" rx="2" />
+                                <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8" />
+                            </svg>
+                        </button>
+                        <button class="va-mic-btn" title="Speak" id="vaMicBtn">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <rect x="9" y="2" width="6" height="12" rx="3" />
+                                <path d="M5 10a7 7 0 0014 0M12 19v3M9 22h6" />
+                            </svg>
+                        </button>
+                        <button class="va-action-btn" title="Image" id="vaImageBtn">
+                            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"
+                                viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="18" height="18" rx="2" />
+                                <circle cx="8.5" cy="8.5" r="1.5" />
+                                <path d="M21 15l-5-5L5 21" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- text input (hidden until keyboard clicked) -->
+                    <div class="va-input-row" id="vaInputRow" style="display:none">
+                        <input type="text" class="va-input" id="vaInput" placeholder="Type your question…">
+                        <button class="va-send-btn" id="vaSendBtn">
+                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"
+                                viewBox="0 0 16 16">
+                                <path d="M2 8h12M9 3l5 5-5 5" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Next Patient Card -->
+                <div class="next-patient-card" id="nextPatientCard">
+                    <div class="np-header">
+                        <span class="np-label">🩺 Next Patient</span>
+                        <span class="np-time" id="nextTime">10:30 AM</span>
+                    </div>
+                    <div class="np-body">
+                        <img src="https://i.pravatar.cc/60?img=31" alt="Patient" class="np-avatar">
+                        <div class="np-info">
+                            <span class="np-name">Sarah Johnson</span>
+                            <span class="np-service">🦷 Teeth Whitening</span>
+                            <span class="np-meta">Female · 28 yrs · First visit</span>
+                        </div>
+                    </div>
+                    <div class="np-actions">
+                        <button class="btn-view-notes" id="viewNotesBtn">📋 View Notes</button>
+                        <button class="btn-start-appt" id="startApptBtn">▶ Start</button>
+                    </div>
+                </div>
+
+                <!-- Weekly Overview Chart (visual bars) -->
+                <div class="weekly-chart-card">
+                    <div class="wc-header">
+                        <span class="wc-title">📈 This Week</span>
+                        <span class="wc-sub">Appointments</span>
+                    </div>
+                    <div class="wc-bars" id="weekBars">
+                        <!-- rendered by JS -->
+                    </div>
+                    <div class="wc-labels">
+                        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                    </div>
+                </div>
+
+                <!-- Quick Notes -->
+                <div class="quick-notes-card">
+                    <div class="qn-header">
+                        <span class="qn-title">📝 Quick Notes</span>
+                        <button class="qn-add-btn" id="addNoteBtn">+ Add</button>
+                    </div>
+                    <div class="qn-list" id="notesList">
+                        <div class="qn-item">
+                            <span class="qn-dot qn-dot--blue"></span>
+                            <span>Sarah Johnson — allergic to latex gloves</span>
+                        </div>
+                        <div class="qn-item">
+                            <span class="qn-dot qn-dot--orange"></span>
+                            <span>Order more composite resin — stock low</span>
+                        </div>
+                        <div class="qn-item">
+                            <span class="qn-dot qn-dot--green"></span>
+                            <span>Staff training meeting Friday 5PM</span>
+                        </div>
+                    </div>
+                </div>
+
+            </aside>
+        </div>
+
+        <!-- ══════════════════ AI CHATBOT ASSISTANT ══════════════════ -->
+        <section class="chatbot-section" id="chatbotSection">
+
+            <!-- Panel Header -->
+            <div class="cb-header">
+                <div class="cb-header-left">
+                    <div class="cb-logo-icon">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24">
+                            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="cb-title">Chatbot Assistant</span>
+                        <span class="cb-title-sub"><span class="cb-status-dot"></span>AI Online · Dental AI Mode</span>
+                    </div>
+                </div>
+                <div class="cb-header-right">
+                    <button class="cb-share-btn" id="cbShareBtn" title="Export conversation">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24">
+                            <path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M12 3v12M8 7l4-4 4 4" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="cb-messages" id="cbMessages">
+                <!-- seeded with welcome — JS will add more -->
+                <div class="cb-msg cb-msg--ai" id="cbWelcome">
+                    <div class="cb-ai-avatar">
+                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24">
+                            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+                        </svg>
+                    </div>
+                    <div class="cb-ai-bubble">
+                        <p>Hello Dr. <span id="cbDocName">Michael</span>! I'm your <span class="cb-hi">AI Dental
+                                Assistant</span>.</p>
+                        <p class="cb-meta-line">I can help with tooth diagnoses, treatment plans, patient summaries, and
+                            clinical decisions.</p>
+                        <p class="cb-confidence"><span class="cb-hi">99%</span> confidence · Ready to assist</p>
+                        <p class="cb-meta-line">Try: <em>"What's the issue with Tooth 26?"</em> or <em>"Show today's
+                                summary"</em></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="cb-toolbar">
+                <!-- Model selector -->
+                <div class="cb-model-wrap" id="cbModelWrap">
+                    <button class="cb-model-btn" id="cbModelBtn">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"
+                            viewBox="0 0 24 24">
+                            <path d="M12 2a5 5 0 100 10A5 5 0 0012 2zM2 20c0-4 4-7 10-7s10 3 10 7" />
+                        </svg>
+                        <span id="cbModelLabel">GPT-4o</span>
+                        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5"
+                            viewBox="0 0 16 16">
+                            <path d="M4 6l4 4 4-4" />
+                        </svg>
+                    </button>
+                    <div class="cb-model-dropdown" id="cbModelDropdown">
+                        <button class="cb-model-opt active" data-model="gpt-4o">� GPT-4o</button>
+                        <button class="cb-model-opt" data-model="gpt-4o-mini">⚡ GPT-4o Mini</button>
+                        <button class="cb-model-opt" data-model="gpt-4-turbo">� GPT-4 Turbo</button>
+                        <button class="cb-model-opt" data-model="gpt-3.5-turbo">� GPT-3.5 Turbo</button>
+                    </div>
+                </div>
+                <!-- API Key -->
+                <button class="cb-key-btn" id="cbKeyBtn" title="Set OpenAI API Key">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path
+                            d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+                    </svg>
+                    <span id="cbKeyStatus">Set Key</span>
+                </button>
+
+                <!-- Attach -->
+                <button class="cb-attach-btn" id="cbAttachBtn" title="Attach X-Ray or file">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"
+                        viewBox="0 0 24 24">
+                        <path
+                            d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48" />
+                    </svg>
+                </button>
+                <input type="file" id="cbFileInput" accept="image/*,.pdf" style="display:none">
+            </div>
+
+            <!-- API Key Modal -->
+            <div class="cb-key-modal" id="cbKeyModal">
+                <div class="cb-key-box">
+                    <div class="cb-key-header">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+                        </svg>
+                        <span>OpenAI API Key</span>
+                    </div>
+                    <p class="cb-key-desc">Your key is saved only in your browser's <code>localStorage</code> and is
+                        sent only to OpenAI directly.</p>
+                    <input type="password" class="cb-key-input" id="cbKeyInput" placeholder="sk-proj-…"
+                        autocomplete="off" spellcheck="false">
+                    <div class="cb-key-actions">
+                        <button class="cb-key-save" id="cbKeySave">Save &amp; Connect</button>
+                        <button class="cb-key-clear" id="cbKeyClear">Clear Key</button>
+                        <button class="cb-key-cancel" id="cbKeyCancel">Cancel</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Row -->
+            <div class="cb-input-row">
+                <input type="text" class="cb-input" id="cbInput" placeholder="Ask AI to help you make a decision…"
+                    autocomplete="off">
+
+                <button class="cb-send-btn" id="cbSendBtn">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                    </svg>
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Patient Detail Modal -->
+    <div class="modal-overlay" id="patientModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <div class="modal-icon">👤</div>
+                    <div>
+                        <h3 class="modal-title" id="modalPatientName">Patient Name</h3>
+                        <p class="modal-subtitle" id="modalPatientMeta">Service · Time</p>
+                    </div>
+                </div>
+                <button class="modal-close" id="modalClose">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 20 20">
+                        <path d="M5 5L15 15M15 5L5 15" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="patient-tabs">
+                    <button class="ptab active" data-tab="history">Medical History</button>
+                    <button class="ptab" data-tab="notes">Clinical Notes</button>
+                    <button class="ptab" data-tab="xray">X-Ray / Files</button>
+                </div>
+                <div class="tab-content" id="tabHistory">
+                    <div class="history-item"><span class="hi-label">Allergies</span><span class="hi-val">Latex,
+                            Penicillin</span></div>
+                    <div class="history-item"><span class="hi-label">Blood type</span><span class="hi-val">A+</span>
+                    </div>
+                    <div class="history-item"><span class="hi-label">Last visit</span><span class="hi-val">12 Jan 2026 —
+                            Cleaning</span></div>
+                    <div class="history-item"><span class="hi-label">Previous work</span><span class="hi-val">Root canal
+                            (2024), 3 fillings</span></div>
+                    <div class="history-item"><span class="hi-label">Medications</span><span class="hi-val">Ibuprofen
+                            PRN</span></div>
+                </div>
+                <div class="tab-content hidden" id="tabNotes">
+                    <textarea class="notes-textarea" placeholder="Add clinical notes for this patient..."></textarea>
+                    <button class="btn-save-notes">💾 Save Notes</button>
+                </div>
+                <div class="tab-content hidden" id="tabXray">
+                    <div class="xray-placeholder">📂 No files uploaded yet.<br>Drag &amp; drop or click to upload.</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" id="modalCancel">Close</button>
+                <button class="btn-confirm" id="modalComplete">✔ Mark Complete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-icon">✅</div>
+        <div class="toast-content">
+            <span class="toast-title" id="toastTitle">Done!</span>
+            <span class="toast-message" id="toastMsg"></span>
+        </div>
+        <button class="toast-close" onclick="this.parentElement.classList.remove('show')">✕</button>
+    </div>
+
+    <script src="doctor.js"></script>
+</body>
+
+</html>
